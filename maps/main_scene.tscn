@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dpgr6y3x72u0h"]
+
+[ext_resource type="Script" uid="uid://b80i31t7payef" path="res://maps/main_scene.gd" id="1_07dhv"]
+[ext_resource type="PackedScene" uid="uid://cutywhhc268bm" path="res://player/player.tscn" id="2_p2emq"]
+[ext_resource type="PackedScene" uid="uid://d3mvb1scselpn" path="res://maps/lakeside_view/lakeside_view.tscn" id="3_wehqr"]
+
+[node name="MainScene" type="Node3D" unique_id=1928539444]
+script = ExtResource("1_07dhv")
+player_scene = ExtResource("2_p2emq")
+map_scene = ExtResource("3_wehqr")

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dgsaejt6yrv3c"]
+
+[ext_resource type="Texture2D" uid="uid://o48evf4efea8" path="res://resources/materials/grass.png" id="1_1e0mj"]
+
+[resource]
+resource_name = "grass"
+albedo_texture = ExtResource("1_1e0mj")
+roughness = 0.4
+uv1_scale = Vector3(0.05, 0.05, 0.05)
+uv1_triplanar = true

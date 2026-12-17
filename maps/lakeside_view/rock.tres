@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://djxjno2hxsxde"]
+
+[resource]
+resource_name = "rock"
+albedo_color = Color(0.7066586, 0.7066586, 0.7066586, 1)
+roughness = 0.5

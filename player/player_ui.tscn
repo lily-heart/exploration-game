@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://0bxq2na2wanj"]
+
+[ext_resource type="Script" uid="uid://dow45kn1k8wlj" path="res://player/player_ui.gd" id="1_n215f"]
+[ext_resource type="Shader" uid="uid://s2838ojinhrt" path="res://shaders/postprocessing.gdshader" id="2_f7moa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n215f"]
+shader = ExtResource("2_f7moa")
+
+[node name="PlayerUI" type="Control" unique_id=38318859]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n215f")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=946327271]
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer" unique_id=2121360100]
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PostProcessing" type="ColorRect" parent="CanvasLayer" unique_id=1136767785]
+z_index = -1
+material = SubResource("ShaderMaterial_n215f")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Debug" type="Control" parent="CanvasLayer" unique_id=1405008041]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FPSLabel" type="Label" parent="CanvasLayer/Debug" unique_id=1554125593]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "FPS"

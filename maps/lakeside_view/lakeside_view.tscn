@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://d3mvb1scselpn"]
+
+[ext_resource type="Script" uid="uid://cadu1lyni8naq" path="res://classes/map.gd" id="1_k027b"]
+[ext_resource type="PackedScene" uid="uid://cjuikeorh14wx" path="res://maps/lakeside_view/lakeview.glb" id="2_lb8ih"]
+[ext_resource type="Texture2D" uid="uid://dahbqfg43vvj6" path="res://maps/debug/cloudy_sky.jpg" id="3_8ykwq"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vktnw"]
+size = Vector2(100, 100)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_gxmg6"]
+panorama = ExtResource("3_8ykwq")
+filter = false
+
+[sub_resource type="Sky" id="Sky_yhms4"]
+sky_material = SubResource("PanoramaSkyMaterial_gxmg6")
+
+[sub_resource type="Environment" id="Environment_im0ei"]
+background_mode = 2
+sky = SubResource("Sky_yhms4")
+ambient_light_source = 2
+ambient_light_color = Color(0.2268795, 0.29481727, 0.31351054, 1)
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.8087193, 0.8280306, 0.85808015, 1)
+fog_density = 0.5
+fog_sky_affect = 0.0
+fog_depth_begin = 50.0
+fog_depth_end = 150.0
+
+[node name="LakesideView" type="Node3D" unique_id=899755659]
+script = ExtResource("1_k027b")
+player_spawn_position = Vector3(95, 0, 0)
+metadata/_custom_type_script = "uid://cadu1lyni8naq"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=315779659]
+
+[node name="lakeview" parent="StaticBody3D" unique_id=1696751095 instance=ExtResource("2_lb8ih")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.526922, 0)
+
+[node name="Water" type="MeshInstance3D" parent="StaticBody3D" unique_id=480005716]
+transform = Transform3D(1.8836939, 0, 0, 0, 1, 0, 0, 0, 1.8371868, 3.1738968, -8.387991, 0)
+mesh = SubResource("PlaneMesh_vktnw")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=592672392]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_bake_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=446524385]
+environment = SubResource("Environment_im0ei")
+
+[editable path="StaticBody3D/lakeview"]
